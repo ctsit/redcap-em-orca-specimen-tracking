@@ -4,7 +4,7 @@ Alice, who we discussed in `./user_story_background.md`, needs to review the box
 
 ## Finding migrated boxes
 
-When Alice opens the Specimen Entry Dashboard, OST shows the box selection screen, a list of boxes. Because the CBR has _Enable verification_ turned on, the list includes the core yes/no `box_verified` field as a column. Alice filters the list to show only boxes where `box_verified` is "No", or she sorts the list by `box_verified` so the unverified boxes come first. She opens one of those boxes in the Specimen Entry Dashboard and pulls the matching physical box from the freezer. She works through the box cell by cell with the physical box in hand.
+When Alice opens the Specimen Entry Dashboard, OST shows the box selection screen, a list of boxes. Because the CBR has _Enable receiving and verification_ turned on, the list includes the optional yes/no `box_verified` field as a column. Alice filters the list to show only boxes where `box_verified` is "No", or she sorts the list by `box_verified` so the unverified boxes come first. She opens one of those boxes in the Specimen Entry Dashboard and pulls the matching physical box from the freezer. She works through the box cell by cell with the physical box in hand.
 
 ## Identifying hand-labeled specimens
 
@@ -32,6 +32,10 @@ When Alice has accounted for every specimen in the physical box, any orphans tha
 - To delete them all at once, she clicks the _Delete unverified orphans_ button below the box grid. OST asks, "Delete N unverified orphans from this box?" and deletes them when she clicks "OK".
 
 OST never deletes a verified specimen or a specimen that occupies a cell in this way. Every deletion is recorded in the change log.
+
+## Without verification
+
+The CBR relies on verification to review migrated boxes, but the orphan tools also work at a site without _Enable receiving and verification_. There, moves and Rescan Box mode don't mark anything verified. The _Delete_ button is enabled for any orphan. The bulk button reads _Delete orphans_ and asks, "Delete N orphans from this box?" The pick list puts this box's orphans first, then this box's other specimens, then everything else, and leaves out the verification status. OST still never deletes a specimen that occupies a cell in this way.
 
 ## Finishing a box
 

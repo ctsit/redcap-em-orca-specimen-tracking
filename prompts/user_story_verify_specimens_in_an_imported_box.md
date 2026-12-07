@@ -2,7 +2,7 @@
 
 ## Receipt of a shipment
 
-Alice, who we discussed in `./user_story_background.md`, manages the CURATE Biorepository (CBR). Among her many tasks, she receives and verifies shipments from the CURATE sites. When she receives a shipment, she checks her email for a message from Dan and the SNACC OST system about the shipment. If she doesn't have one, she requests it from Dan or the local CURATE admins who have access to the SNACC OST system. With the shipment object (`manifest.json`) in hand, Alice opens the CBR OST as she unboxes the shipment. She opens the received shipment interface and imports the shipment object. OST verifies that the box names and specimen names are unique. If anything has a duplicate in the CBR, OST generates a detailed, exportable warning about non-unique items and refuses to load the shipment. If everything is unique, OST loads the new items and marks every box and specimen in the shipment as unverified by setting `box_verified` and `specimen_verified` to "No". The shipment's `shipment_verified` is "No" as well. The CBR has _Enable verification_ turned on, so the verification buttons and columns described below are visible. OST records the import in the change log.
+Alice, who we discussed in `./user_story_background.md`, manages the CURATE Biorepository (CBR). Among her many tasks, she receives and verifies shipments from the CURATE sites. When she receives a shipment, she checks her email for a message from Dan and the SNACC OST system about the shipment. If she doesn't have one, she requests it from Dan or the local CURATE admins who have access to the SNACC OST system. With the shipment object (`manifest.json`) in hand, Alice opens the CBR OST as she unboxes the shipment. She opens the received shipment interface and imports the shipment object. The received shipment interface and everything about verification below are available because the CBR has _Enable receiving and verification_ turned on (see "Optional features" in `./user_story_background.md`). OST verifies that the box names and specimen names are unique. If anything has a duplicate in the CBR, OST generates a detailed, exportable warning about non-unique items and refuses to load the shipment. If everything is unique, OST loads the new items and marks every box and specimen in the shipment as unverified by setting `box_verified` and `specimen_verified` to "No". The shipment's `shipment_verified` is "No" as well. OST stores the imported shipment object in the new shipment record's `shipment_object` field and records the import in the change log.
 
 ## Verification of a shipment
 
@@ -31,7 +31,7 @@ If Alice finds a specimen in the wrong box cell, she needs to match the specimen
 2. Move the displaced specimen (if any) to the box and cell previously allocated to the scanned specimen.
 3. Record the changes in the change log (see `./user_story_change_log.md`).
 4. Advance the selected cell to the next cell in the box moving left-to-right then top-to-bottom.
-5. Mark the scanned specimen as verified.
+5. Mark the scanned specimen as verified. (At a site without _Enable receiving and verification_, Rescan Box mode does steps 1–4 only.)
 
 If the scanned specimen came from another box, the displaced specimen moves to that box. If the scanned specimen was an orphan, the displaced specimen becomes an orphan in the scanned specimen's former box.
 

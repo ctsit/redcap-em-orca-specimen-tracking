@@ -28,19 +28,30 @@ OST requires these fields in its three projects today:
 - **Specimen:** `record_id`, `specimen_name`, `box_record_id`, `box_position`
 - **Shipment:** `record_id`, `shipment_name`, `shipment_status`
 
-These stories propose four new required fields:
+These stories propose four new optional fields:
 
 - **Box:** `box_verified` (yes/no)
 - **Specimen:** `specimen_verified` (yes/no)
 - **Shipment:** `shipment_verified` (yes/no) and `shipment_object` (file upload, holding the JSON shipment object)
 
-Existing OST installations will need to add these fields when they upgrade.
+A project needs these fields only if it turns on a feature that uses them. Existing OST installations can upgrade without changing their projects.
 
-### Verification is required but can be hidden
+### Optional features
 
-Verification exists to support receiving specimens from other systems, such as a site's shipment or a migration of legacy data. A site that only enters specimens by hand may have no use for it. So the verification fields are always required, but a module configuration setting, _Enable verification_, controls whether OST shows the verification buttons, columns and messages. With verification hidden, OST still maintains the fields.
+Two module configuration settings turn on the features that use the optional fields. Both are off by default, so an upgraded OST behaves as it does today until an administrator turns one on.
 
-A specimen entered by hand, with the tube in hand, is verified by construction: OST sets its `specimen_verified` to "Yes" when it is saved. Only imported and migrated specimens and boxes start out unverified. The CBR enables verification. SNACC may leave it hidden.
+- **_Enable receiving and verification_** turns on shipment import and the verified state for specimens, boxes and shipments: the verification buttons, columns and messages, and the verification marks set by moves and Rescan Box mode. It needs all four optional fields. Importing a shipment stores the imported shipment object in the new shipment record's `shipment_object` field.
+- **_Save shipment object_** makes OST store the shipment object in the shipment record's `shipment_object` field each time the shipment is saved. That gives the shipment a permanent record of what was shipped. It needs `shipment_object` only.
+
+OST builds the shipment object on demand from the data in its three projects. Neither setting is needed to attach the shipment object to the _Send Manifest_ email or to download it.
+
+When an administrator turns on a setting, OST checks that the fields it needs exist and have the right type. If any are missing, OST names them and leaves the setting off. If a field goes missing later, for example because someone deleted it, OST turns off the feature that needs it, tells the user that the module configuration needs attention, and writes the problem to the external module log. The rest of OST keeps working.
+
+Verification exists to support receiving specimens from other systems, such as a site's shipment or a migration of legacy data. A site that only enters specimens by hand may have no use for it. With _Enable receiving and verification_ off, OST never reads or writes the verification fields. Browsing, editing, orphans, Rescan Box mode, drag and drop and the change log all still work. They just leave verification alone.
+
+With verification on, a specimen entered by hand, with the tube in hand, is verified by construction: OST sets its `specimen_verified` to "Yes" when it is saved. Only imported and migrated specimens and boxes start out unverified.
+
+The CBR turns on both settings. SNACC turns on _Save shipment object_ only.
 
 ### CURATE extensions
 
